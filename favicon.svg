@@ -1,0 +1,5 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+	<rect width="32" height="32" rx="6" fill="#292c3c"/>
+	<text x="4" y="20" font-family="monospace" font-size="11" fill="#838ba7">$</text>
+	<text x="14" y="20" font-family="monospace" font-size="11" fill="#ea999c">_</text>
+</svg>

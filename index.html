@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Luiz Fernando Romanini — Technical Leader</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet" />
+	<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+	<style>
+		/* -- Catppuccin Frappé -- */
+		:root {
+			--bg:          #303446; /* Base     */
+			--surface:     #292c3c; /* Mantle   */
+			--surface2:    #232634; /* Crust    */
+			--border:      #414559; /* Surface0 */
+			--border2:     #51576d; /* Surface1 */
+			--muted:       #838ba7; /* Overlay1 - secondary labels */
+			--subtle:      #a5adce; /* Subtext0 - descriptions     */
+			--body:        #c6d0f5; /* Text     */
+			--heading:     #c6d0f5; /* Text     */
+			--accent:      #ea999c; /* Maroon   */
+			--accent2:     #eebebe; /* Flamingo */
+			--green:       #eebebe; /* Flamingo */
+			--accent-dim:  rgba(234,153,156,.14);
+			--accent-glow: rgba(234,153,156,.32);
+			--radius: 6px;
+		}
+
+		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; }
+
+		body {
+			background: var(--bg);
+			color: var(--body);
+			font-family: 'JetBrains Mono', monospace;
+			font-weight: 400;
+			font-size: 15px;
+			line-height: 1.75;
+			overflow-x: hidden;
+		}
+
+		/* Subtle grid */
+		body::before {
+			content: '';
+			position: fixed; inset: 0; z-index: 0;
+			background-image:
+				linear-gradient(rgba(234,153,156,.03) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(234,153,156,.03) 1px, transparent 1px);
+			background-size: 48px 48px;
+			pointer-events: none;
+		}
+
+		/* --------------- NAV --------------- */
+		nav {
+			position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+			display: flex; justify-content: space-between; align-items: center;
+			padding: 1rem 2.5rem;
+			border-bottom: 1px solid var(--border);
+			background: rgba(41,44,60,.94);
+			backdrop-filter: blur(14px);
+		}
+		.nav-logo {
+			font-family: 'Fira Code', monospace;
+			font-size: .78rem; font-weight: 500;
+			color: var(--accent); letter-spacing: .14em; text-transform: uppercase;
+		}
+		.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+		.nav-links a {
+			font-family: 'Fira Code', monospace;
+			font-size: .68rem; color: var(--muted);
+			text-decoration: none; letter-spacing: .1em; text-transform: uppercase;
+			transition: color .2s;
+		}
+		.nav-links a:hover { color: var(--accent); }
+
+		/* Hamburger */
+		.nav-toggle {
+			display: none; flex-direction: column; gap: 5px;
+			background: none; border: none; cursor: pointer; padding: 4px; z-index: 300;
+		}
+		.nav-toggle span {
+			display: block; width: 24px; height: 2px;
+			background: var(--body); border-radius: 2px;
+			transition: transform .3s, opacity .3s;
+		}
+		.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+		.nav-toggle.open span:nth-child(2) { opacity: 0; }
+		.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+		/* Mobile menu overlay */
+		.mobile-menu {
+			display: none; position: fixed;
+			top: 0; left: 0; right: 0; bottom: 0; z-index: 150;
+			background: rgba(35,38,52,.97);
+			flex-direction: column; align-items: center; justify-content: center;
+			gap: 2rem;
+		}
+		.mobile-menu.open { display: flex; }
+		.mobile-menu a {
+			font-family: 'Fira Code', monospace;
+			font-size: 1.1rem; color: var(--body);
+			text-decoration: none; letter-spacing: .1em; text-transform: uppercase;
+			transition: color .2s;
+		}
+		.mobile-menu a:hover { color: var(--accent); }
+
+		/* --------------- LAYOUT --------------- */
+		.wrapper {
+			position: relative; z-index: 1;
+			max-width: 1060px; margin: 0 auto; padding: 0 2rem;
+		}
+
+		/* --------------- HERO --------------- */
+		#hero {
+			min-height: 100svh;
+			display: flex; align-items: center;
+			padding-top: 5rem; padding-bottom: 2rem;
+		}
+		.hero-inner {
+			display: grid;
+			grid-template-columns: 1fr 300px;
+			gap: 3.5rem; align-items: center;
+			width: 100%;
+		}
+		.hero-eyebrow {
+			font-family: 'Fira Code', monospace;
+			font-size: .7rem; color: var(--accent);
+			letter-spacing: .2em; text-transform: uppercase;
+			display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem;
+		}
+		.hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+		.hero-name {
+			font-size: clamp(2.6rem, 6vw, 5.5rem);
+			font-weight: 800;
+			color: var(--heading);
+			line-height: 1.05;
+			letter-spacing: -.03em;
+		}
+
+		.hero-tagline {
+			margin-top: 1.5rem;
+			font-size: .95rem; font-weight: 300;
+			color: var(--subtle); max-width: 500px; line-height: 1.9;
+		}
+		.hero-cta { margin-top: 2.25rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+		.btn {
+			display: inline-block; padding: .65rem 1.5rem;
+			border-radius: var(--radius);
+			font-family: 'Fira Code', monospace;
+			font-size: .72rem; font-weight: 500;
+			letter-spacing: .08em; text-transform: uppercase;
+			text-decoration: none; transition: all .2s; border: none; cursor: pointer;
+		}
+		.btn-primary { background: var(--accent); color: var(--surface2); }
+		.btn-primary:hover { background: #f2b0b2; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(234,153,156,.25); }
+		.btn-ghost { background: transparent; color: var(--body); border: 1px solid var(--border2); }
+		.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+		/* Hero side panel */
+		.hero-panel {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.75rem;
+			display: flex; flex-direction: column; gap: 1.1rem;
+		}
+		.panel-row { display: flex; flex-direction: column; gap: .25rem; }
+		.panel-label {
+			font-family: 'Fira Code', monospace; font-size: .6rem;
+			color: var(--muted); letter-spacing: .14em; text-transform: uppercase;
+		}
+		.panel-value { font-size: .85rem; color: var(--body); }
+		.panel-value a { color: var(--accent); text-decoration: none; }
+		.panel-value a:hover { text-decoration: underline; }
+		.panel-divider { height: 1px; background: var(--border); }
+		.status-dot {
+			display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+			background: var(--green); margin-right: .4rem; animation: blink 2.5s infinite;
+		}
+		@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+		/* --------------- SECTIONS --------------- */
+		section { padding: 6rem 0; border-top: 1px solid var(--border); }
+
+		.sec-label {
+			font-family: 'Fira Code', monospace; font-size: .65rem;
+			color: var(--accent); letter-spacing: .2em; text-transform: uppercase;
+			display: flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem;
+		}
+		.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 160px; }
+
+		.sec-title {
+			font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+			font-weight: 800; color: var(--heading);
+			line-height: 1.1; margin-bottom: 1rem; letter-spacing: -.02em;
+		}
+		.sec-title em { font-style: italic; color: var(--accent); font-weight: 700; }
+
+		/* --------------- ABOUT --------------- */
+		.about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: start; }
+		.about-text p { margin-bottom: 1.1rem; color: var(--body); font-size: .93rem; font-weight: 300; }
+		.about-text p:last-child { margin-bottom: 0; }
+		.about-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+		.sidebar-block {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.35rem;
+			transition: border-color .2s, transform .2s;
+		}
+		.sidebar-block:hover { border-color: var(--accent-glow); transform: translateY(-2px); }
+		.sidebar-block-title {
+			font-family: 'Fira Code', monospace; font-size: .63rem;
+			color: var(--accent); letter-spacing: .14em; text-transform: uppercase;
+			margin-bottom: .9rem; padding-bottom: .65rem; border-bottom: 1px solid var(--border);
+		}
+		.sidebar-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+		.sidebar-list li {
+			font-size: .85rem; font-weight: 300; color: var(--body);
+			display: flex; align-items: flex-start; gap: .55rem;
+		}
+		.sidebar-list li::before { content: '\25b8'; color: var(--accent); font-size: .6rem; margin-top: .3rem; flex-shrink: 0; }
+
+		/* --------------- TIMELINE --------------- */
+		.timeline { position: relative; padding-left: 1.25rem; }
+		.timeline::before {
+			content: ''; position: absolute; left: 0; top: 10px; bottom: 0; width: 1px;
+			background: linear-gradient(to bottom, var(--accent), var(--border) 65%, transparent);
+		}
+		.tl-item { position: relative; padding-left: 2.25rem; margin-bottom: 3.25rem; }
+		.tl-item::before {
+			content: ''; position: absolute; left: -1.25rem; top: 9px;
+			width: 9px; height: 9px; border-radius: 50%;
+			background: var(--bg); border: 2px solid var(--border2);
+			transform: translateX(-4px);
+		}
+		.tl-item.current::before {
+			background: var(--accent); border-color: var(--accent);
+			box-shadow: 0 0 10px var(--accent-glow);
+		}
+		.tl-company {
+			font-family: 'Fira Code', monospace; font-size: .66rem;
+			color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .2rem;
+		}
+		.tl-role {
+			font-size: 1.2rem; font-weight: 700; color: var(--heading);
+			margin-bottom: .2rem; line-height: 1.25;
+		}
+		.tl-meta {
+			font-family: 'Fira Code', monospace; font-size: .64rem;
+			color: var(--muted); letter-spacing: .04em; margin-bottom: .9rem;
+		}
+		.tl-meta span { margin: 0 .35rem; opacity: .4; }
+		.tl-desc { font-size: .9rem; font-weight: 300; color: var(--body); line-height: 1.8; }
+		.tl-desc p { margin-bottom: .8rem; }
+		.tl-desc p:last-child { margin-bottom: 0; }
+
+		.sub-role {
+			padding-left: 1.25rem; border-left: 1px solid var(--border);
+			margin-bottom: 2.25rem;
+		}
+		.sub-role:last-child { margin-bottom: 0; }
+		.sub-role-title { font-size: 1.05rem; font-weight: 600; color: var(--heading); margin-bottom: .15rem; }
+		.sub-role-meta {
+			font-family: 'Fira Code', monospace; font-size: .63rem;
+			color: var(--muted); letter-spacing: .04em; margin-bottom: .8rem;
+		}
+		.sub-role-desc { font-size: .88rem; font-weight: 300; color: var(--body); line-height: 1.8; }
+		.sub-role-desc p { margin-bottom: .7rem; }
+		.sub-role-desc p:last-child { margin-bottom: 0; }
+
+		/* Tags */
+		.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+		.tag {
+			font-family: 'Fira Code', monospace; font-size: .6rem;
+			letter-spacing: .04em; padding: .25rem .65rem;
+			border-radius: 4px;
+			background: var(--accent-dim); color: var(--accent);
+			border: 1px solid rgba(234,153,156,.2); text-transform: uppercase;
+		}
+
+		/* --------------- SKILLS --------------- */
+		.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+		.skill-card {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.5rem;
+			transition: border-color .25s, transform .25s;
+		}
+		.skill-card:hover { border-color: rgba(234,153,156,.4); transform: translateY(-3px); }
+		.skill-card-icon { font-size: 1.3rem; margin-bottom: .75rem; }
+		.skill-card-title {
+			font-family: 'Fira Code', monospace; font-size: .64rem;
+			color: var(--accent); letter-spacing: .12em; text-transform: uppercase;
+			margin-bottom: 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--border);
+		}
+		.skill-items { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+		.skill-items li {
+			font-size: .85rem; font-weight: 300; color: var(--body);
+			display: flex; align-items: flex-start; gap: .5rem;
+		}
+		.skill-items li::before { content: '\25b8'; color: var(--accent); font-size: .6rem; margin-top: .28rem; flex-shrink: 0; }
+
+		/* --------------- CERTIFICATIONS --------------- */
+		.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+		.cert-card {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.35rem;
+			display: flex; align-items: flex-start; gap: .85rem;
+			transition: border-color .2s, transform .2s;
+		}
+		.cert-card:hover { border-color: rgba(234,153,156,.35); transform: translateY(-2px); }
+		.cert-icon {
+			width: 36px; height: 36px; flex-shrink: 0;
+			background: var(--accent-dim); border-radius: 4px;
+			display: flex; align-items: center; justify-content: center; font-size: 1rem;
+		}
+		.cert-name { font-size: .85rem; font-weight: 400; color: var(--body); line-height: 1.5; }
+
+		/* --------------- EDUCATION --------------- */
+		.edu-grid { display: flex; flex-direction: column; gap: 1.1rem; }
+		.edu-card {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.75rem 2rem;
+			display: grid; grid-template-columns: auto 1fr;
+			gap: 2rem; align-items: center; transition: border-color .2s;
+		}
+		.edu-card:hover { border-color: var(--accent); }
+		.edu-year {
+			font-size: 2.4rem; font-weight: 800;
+			color: var(--border2); line-height: 1.1; white-space: nowrap;
+		}
+		.edu-degree { font-size: 1.05rem; font-weight: 600; color: var(--heading); margin-bottom: .25rem; }
+		.edu-school {
+			font-family: 'Fira Code', monospace; font-size: .7rem;
+			color: var(--accent); letter-spacing: .06em; margin-bottom: .25rem;
+		}
+		.edu-period { font-size: .82rem; font-weight: 300; color: var(--subtle); }
+
+		/* --------------- CONTACT --------------- */
+		.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 2rem; }
+		.contact-card {
+			background: var(--surface); border: 1px solid var(--border);
+			border-radius: var(--radius); padding: 1.35rem;
+			display: flex; align-items: center; gap: 1rem;
+			text-decoration: none; color: var(--body);
+			transition: border-color .2s, transform .2s;
+		}
+		.contact-card:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+		.contact-icon {
+			width: 38px; height: 38px; flex-shrink: 0;
+			background: var(--accent-dim); border-radius: 4px;
+			display: flex; align-items: center; justify-content: center;
+		}
+		.contact-icon svg { fill: var(--accent); width: 18px; height: 18px; }
+		.contact-label {
+			font-family: 'Fira Code', monospace; font-size: .6rem;
+			color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .2rem;
+		}
+		.contact-value { font-size: .88rem; font-weight: 300; }
+
+		/* --------------- FOOTER --------------- */
+		footer {
+			border-top: 1px solid var(--border); padding: 2rem 0;
+			display: flex; justify-content: space-between; align-items: center;
+			flex-wrap: wrap; gap: 1rem; position: relative; z-index: 1;
+		}
+		.footer-copy {
+			font-family: 'Fira Code', monospace; font-size: .6rem;
+			color: var(--muted); letter-spacing: .06em;
+		}
+
+		/* --------------- ANIMATIONS --------------- */
+		.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+		.reveal.visible { opacity: 1; transform: translateY(0); }
+
+		/* --------------- SCROLLBAR --------------- */
+		::-webkit-scrollbar { width: 4px; }
+		::-webkit-scrollbar-track { background: var(--bg); }
+		::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+		/* --------------- RESPONSIVE --------------- */
+
+		/* Tablet */
+		@media (max-width: 860px) {
+			nav { padding: 1rem 1.5rem; }
+			.nav-links { display: none; }
+			.nav-toggle { display: flex; }
+
+			#hero { min-height: auto; padding-top: 6rem; padding-bottom: 4rem; }
+			.hero-inner { grid-template-columns: 1fr; }
+			.hero-panel { display: none; }
+
+			.about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+			.skills-grid { grid-template-columns: 1fr 1fr; }
+			.cert-grid   { grid-template-columns: 1fr 1fr; }
+
+			section { padding: 4.5rem 0; }
+		}
+
+		/* Mobile */
+		@media (max-width: 560px) {
+			.wrapper { padding: 0 1.1rem; }
+
+			.hero-name { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+
+			.skills-grid { grid-template-columns: 1fr; }
+			.cert-grid   { grid-template-columns: 1fr; }
+			.contact-grid { grid-template-columns: 1fr; }
+			.contact-card.full { grid-column: auto; }
+
+			.edu-card { grid-template-columns: 1fr; gap: 1rem; }
+			.edu-year { font-size: 1.8rem; }
+
+			.tl-item { padding-left: 1.75rem; }
+			.sub-role { padding-left: 1rem; }
+
+			section { padding: 3.5rem 0; }
+
+			.sec-title { font-size: 1.7rem; }
+		}
+
+		/* Large screens */
+		@media (min-width: 1200px) {
+			.skills-grid { grid-template-columns: repeat(3, 1fr); }
+		}
+	</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+	<a href="#hero" class="nav-logo" style="text-decoration:none;">LFR</a>
+	<ul class="nav-links">
+		<li><a href="#about">About</a></li>
+		<li><a href="#experience">Experience</a></li>
+		<li><a href="#skills">Skills</a></li>
+		<li><a href="#certifications">Certs</a></li>
+		<li><a href="#education">Education</a></li>
+		<li><a href="#contact">Contact</a></li>
+	</ul>
+	<button class="nav-toggle" id="navToggle" aria-label="Open menu">
+		<span></span><span></span><span></span>
+	</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+	<a href="#about"          onclick="closeMenu()">About</a>
+	<a href="#experience"     onclick="closeMenu()">Experience</a>
+	<a href="#skills"         onclick="closeMenu()">Skills</a>
+	<a href="#certifications" onclick="closeMenu()">Certs</a>
+	<a href="#education"      onclick="closeMenu()">Education</a>
+	<a href="#contact"        onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+	<div class="wrapper">
+		<div class="hero-inner">
+			<div>
+				<p class="hero-eyebrow">Technical Leader &middot; AI-First Transformation</p>
+				<h1 class="hero-name">Luiz<br>Fernando<br>Romanini</h1>
+				<p class="hero-tagline">
+					Two decades of building elegant, robust systems &mdash; from ATM software for major banks
+					to cloud-native CI/CD pipelines at ASML. Now leading AI-first transformation and
+					modern engineering at YER.
+				</p>
+				<div class="hero-cta">
+					<a href="#experience" class="btn btn-primary">View Experience</a>
+					<a href="#contact"    class="btn btn-ghost">Contact Me</a>
+				</div>
+			</div>
+
+			<div class="hero-panel">
+				<div class="panel-row">
+					<p class="panel-label">Status</p>
+					<p class="panel-value"><span class="status-dot"></span>Actively Working</p>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-row">
+					<p class="panel-label">Current Role</p>
+					<p class="panel-value">Technical Leader @ YER</p>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-row">
+					<p class="panel-label">Location</p>
+					<p class="panel-value">Eindhoven, Netherlands</p>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-row">
+					<p class="panel-label">LinkedIn</p>
+					<p class="panel-value">
+						<a href="https://www.linkedin.com/in/luiz-fernando-romanini-0a73a851/" target="_blank" rel="noopener">View Profile &rarr;</a>
+					</p>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-row">
+					<p class="panel-label">GitHub</p>
+					<p class="panel-value">
+						<a href="https://github.com/lfromanini" target="_blank" rel="noopener">lfromanini &rarr;</a>
+					</p>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-row">
+					<p class="panel-label">Languages</p>
+					<p class="panel-value">English &middot; Portuguese (Native)</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+	<div class="wrapper">
+		<p class="sec-label reveal">01 &mdash; About</p>
+		<div class="about-grid">
+			<div class="about-text reveal">
+				<h2 class="sec-title">Engineering as a<br><em>lifelong pursuit</em></h2>
+				<p>I've been building software for as long as I can remember. My journey started at 13, when I won my first 8-bit computer and began exploring how code could bring ideas to life. That early curiosity turned into a profession after graduating university in 2000 &mdash; and more than two decades later, I'm still driven by the same passion for creating elegant, robust systems.</p>
+				<p>Today, I work as a technical leader, focusing on software architecture, framework design, artificial intelligence, and automation. I care deeply about building systems that are not only functional, but resilient, scalable, and thoughtfully engineered. Clean design, maintainability, and long-term thinking guide my technical decisions.</p>
+				<p>Beyond code, I invest heavily in people. Building strong, motivated engineering teams is one of the most rewarding parts of my work. I believe great software is the result of clear architecture, disciplined execution, and a culture of ownership and continuous improvement.</p>
+				<p>I'm a long-time advocate of free and open source software. I've been using Linux since the early 2000s, back when Red Hat was still freely distributed. I value the principles of openness, collaboration, and transparency that open source represents.</p>
+				<p>Outside of work, I'm interested in philosophy, psychology, and mindfulness as tools to shape how I think about leadership, systems, and personal growth. I enjoy retro games, movies, basketball, and martial arts. At home, I'm a husband, a proud dad to my son, and a companion to two cats. Family life keeps me humble, grounded, and always striving to be better &mdash; at work and at home.</p>
+			</div>
+			<div class="about-sidebar reveal">
+				<div class="sidebar-block">
+					<p class="sidebar-block-title">Top Skills</p>
+					<ul class="sidebar-list">
+						<li>Linux</li>
+						<li>Automation</li>
+						<li>Python</li>
+						<li>CI/CD Pipelines</li>
+						<li>Software Architecture</li>
+					</ul>
+				</div>
+				<div class="sidebar-block">
+					<p class="sidebar-block-title">Interests</p>
+					<ul class="sidebar-list">
+						<li>Philosophy &amp; Psychology</li>
+						<li>Mindfulness &amp; Leadership</li>
+						<li>Retro Games &amp; Movies</li>
+						<li>Basketball &amp; Martial Arts</li>
+						<li>Open Source Software</li>
+					</ul>
+				</div>
+				<div class="sidebar-block">
+					<p class="sidebar-block-title">Languages</p>
+					<ul class="sidebar-list">
+						<li>English</li>
+						<li>Portuguese (Native / Bilingual)</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+	<div class="wrapper">
+		<p class="sec-label reveal">02 &mdash; Experience</p>
+		<h2 class="sec-title reveal">Where I've <em>built things</em></h2>
+
+		<div class="timeline" style="margin-top:3rem">
+
+			<!-- YER -->
+			<div class="tl-item current reveal">
+				<p class="tl-company">YER</p>
+				<h3 class="tl-role">Technical Leader | AI-First Transformation | Modern Engineering | Human-Centric Adoption</h3>
+				<p class="tl-meta">February 2026 &ndash; Present <span>&middot;</span> Eindhoven, North Brabant, Netherlands</p>
+				<div class="tl-desc">
+					<p>As Technical Leader at YER Tech Solutions, I help organizations accelerate digital transformation by combining modern engineering with practical, high-impact AI adoption. My work focuses on delivering business outcomes with speed, quality, cost efficiency and resilience &mdash; while ensuring teams are fully equipped to work effectively with AI and automation.</p>
+					<p>I lead cross-functional NL&ndash;PT rightshore teams to modernize platforms, integrate AI into existing workflows, and build &ldquo;Team 3.0&rdquo; environments where people and intelligent systems collaborate for higher performance. My approach blends technical execution with human-centric change, ensuring technology is not only implemented but truly used &mdash; turning AI investments into real operational value.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">AI Adoption</span>
+					<span class="tag">Digital Transformation</span>
+					<span class="tag">Team Leadership</span>
+					<span class="tag">Modern Engineering</span>
+					<span class="tag">Rightshore Teams</span>
+				</div>
+			</div>
+
+			<!-- MCA -->
+			<div class="tl-item reveal">
+				<p class="tl-company">MCA Nederland</p>
+				<h3 class="tl-role">Software Engineering Consultant</h3>
+				<p class="tl-meta">December 2022 &ndash; January 2026 <span>&middot;</span> 3 yrs 2 mos <span>&middot;</span> Eindhoven Area</p>
+				<div class="tl-desc">
+					<p>Automation engineer based in Veldhoven, supporting ASML in the design and implementation of CI/CD pipelines. Focused on building and maintaining containerized build and deployment workflows using Docker, Bash, and Python.</p>
+					<p>Contributing to pipeline reliability, automation of development processes, and optimization of software delivery flows within a high-tech engineering environment.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">CI/CD</span>
+					<span class="tag">Docker</span>
+					<span class="tag">Python</span>
+					<span class="tag">Bash</span>
+					<span class="tag">ASML</span>
+				</div>
+			</div>
+
+			<!-- ERICSSON -->
+			<div class="tl-item reveal">
+				<p class="tl-company">Ericsson &nbsp;<span style="color:var(--muted);font-size:.62rem;font-weight:300">&middot; 16 years 1 month</span></p>
+
+				<div style="margin-top:1.25rem" class="sub-role">
+					<p class="sub-role-title">DevOps Technical Lead</p>
+					<p class="sub-role-meta">March 2018 &ndash; October 2022 &middot; 4 yrs 8 mos &middot; Indaiatuba, S&atilde;o Paulo, Brazil</p>
+					<div class="sub-role-desc">
+						<p>Designing and maintaining CI/CD pipelines using Jenkins, Docker, Python, and Bash, ensuring reliable and repeatable delivery workflows across environments.</p>
+						<p>Responsible for developing automation frameworks covering the full lifecycle: software build, functional and non-functional testing, integrated security scanning (including malware checks), and controlled deployment strategies with rollback mechanisms.</p>
+						<p>Experienced across physical, virtual, and containerized infrastructures, with deep expertise in Linux systems and shell scripting. Driving standardization, stability, and continuous improvement in software delivery practices.</p>
+					</div>
+					<div class="tags">
+						<span class="tag">Jenkins</span>
+						<span class="tag">Docker</span>
+						<span class="tag">Python</span>
+						<span class="tag">Bash</span>
+						<span class="tag">Security Scanning</span>
+						<span class="tag">Linux</span>
+					</div>
+				</div>
+
+				<div style="margin-top:2rem" class="sub-role">
+					<p class="sub-role-title">Innovation Driver | Machine Learning | Data Solutions</p>
+					<p class="sub-role-meta">March 2017 &ndash; March 2018 &middot; 1 yr 1 mo &middot; Indaiatuba, S&atilde;o Paulo, Brazil</p>
+					<div class="sub-role-desc">
+						<p>Leading innovation initiatives with a strong focus on identifying and developing machine learning opportunities across the organization. Managing cross-functional teams and collaborating closely with internal and external stakeholders to define requirements, shape product roadmaps, and ensure strategic alignment.</p>
+						<p>Driving projects within the data warehouse ecosystem, including the design and implementation of ETL processes, data modeling, and the creation of insightful reports and analytics. Consistently transforming data into actionable intelligence to enable smarter decision-making throughout the business.</p>
+					</div>
+					<div class="tags">
+						<span class="tag">Machine Learning</span>
+						<span class="tag">ETL</span>
+						<span class="tag">Data Warehouse</span>
+						<span class="tag">Data Modeling</span>
+						<span class="tag">Analytics</span>
+					</div>
+				</div>
+
+				<div style="margin-top:2rem" class="sub-role">
+					<p class="sub-role-title">Technical Coordinator</p>
+					<p class="sub-role-meta">October 2014 &ndash; March 2017 &middot; 2 yrs 6 mos &middot; Indaiatuba, S&atilde;o Paulo, Brazil</p>
+					<div class="sub-role-desc">
+						<p>Coordinated the end-to-end development of an application within a DevOps environment, designed to collect and manage the inventory of Ericsson's telecom clients. Under my guidance, the solution was successfully adopted worldwide.</p>
+						<p>Responsibilities included infrastructure sizing, maintenance, operations, virtualization, and defining the technologies and architecture supporting daily delivery. Led project estimations, backlog grooming, daily stand-ups, and performed Scrum Master duties to ensure efficient team collaboration and delivery.</p>
+					</div>
+					<div class="tags">
+						<span class="tag">Scrum Master</span>
+						<span class="tag">Virtualization</span>
+						<span class="tag">DevOps</span>
+						<span class="tag">Architecture</span>
+						<span class="tag">Global Delivery</span>
+					</div>
+				</div>
+
+				<div style="margin-top:2rem" class="sub-role">
+					<p class="sub-role-title">System Analyst</p>
+					<p class="sub-role-meta">October 2006 &ndash; October 2014 &middot; 8 yrs 1 mo &middot; S&atilde;o Paulo, Brazil &amp; Frankfurt, Germany</p>
+					<div class="sub-role-desc">
+						<p>Participated in the implementation of an on-premises cloud computing prototype using OpenStack. Contributed to the development of the iX Collections system, fully integrated with the BSCS billing platform for telecommunications clients.</p>
+						<p>Work spanned C++ development along with extensive involvement in database design and optimization using Oracle SQL, including integrations with SAP BusinessObjects Enterprise (BOE). Based in S&atilde;o Paulo with assignments in Frankfurt, Germany.</p>
+					</div>
+					<div class="tags">
+						<span class="tag">OpenStack</span>
+						<span class="tag">C++</span>
+						<span class="tag">Oracle SQL</span>
+						<span class="tag">SAP BOE</span>
+						<span class="tag">Telecom</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Triad -->
+			<div class="tl-item reveal">
+				<p class="tl-company">Triad Systems</p>
+				<h3 class="tl-role">System Analyst</h3>
+				<p class="tl-meta">August 2005 &ndash; September 2006 <span>&middot;</span> 1 yr 2 mos <span>&middot;</span> S&atilde;o Paulo, Brazil</p>
+				<div class="tl-desc">
+					<p>Contributed to the design and development of co-billing systems for major Brazilian telecommunications companies such as TIM and Vivo, working primarily in C and C++ with Oracle databases. Implemented core functionalities using Pro*C/C++, participated in software architecture definitions, and created a software framework ensuring robust data validation and processing.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">C / C++</span>
+					<span class="tag">Pro*C</span>
+					<span class="tag">Oracle</span>
+					<span class="tag">Framework Design</span>
+					<span class="tag">Telecom Billing</span>
+				</div>
+			</div>
+
+			<!-- HST -->
+			<div class="tl-item reveal">
+				<p class="tl-company">HST Sistemas &amp; Tecnologia</p>
+				<h3 class="tl-role">System Analyst</h3>
+				<p class="tl-meta">November 2003 &ndash; August 2005 <span>&middot;</span> 1 yr 10 mos <span>&middot;</span> Campinas, S&atilde;o Paulo, Brazil</p>
+				<div class="tl-desc">
+					<p>Developed C and C++ applications for electronic cash dispenser systems used by major financial institutions including Banco Bradesco and TecBan Tecnologia Banc&aacute;ria. Implemented secure banking data transmission modules and ensured reliable communication within the Rede 24 Horas network, with partners including Caixa Econ&ocirc;mica Federal, Banco de Bras&iacute;lia, BankBoston, and Banco Safra.</p>
+					<p>Authored the software used in Bradesco ATMs to support visually impaired customers &mdash; enhancing accessibility and user experience. Required strong expertise in low-level programming, transaction processing, and integration with high-availability banking systems.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">C / C++</span>
+					<span class="tag">ATM Software</span>
+					<span class="tag">Banking Systems</span>
+					<span class="tag">Accessibility</span>
+					<span class="tag">Rede 24 Horas</span>
+				</div>
+			</div>
+
+			<!-- UNIFESP -->
+			<div class="tl-item reveal">
+				<p class="tl-company">Universidade Federal de S&atilde;o Paulo (UNIFESP)</p>
+				<h3 class="tl-role">Consultant</h3>
+				<p class="tl-meta">August 2003 &ndash; July 2004 <span>&middot;</span> 1 yr <span>&middot;</span> S&atilde;o Paulo, Brazil</p>
+				<div class="tl-desc">
+					<p>Provided statistical support for the public-health research project <em>&ldquo;Diagn&oacute;stico Precoce da Obesidade e An&aacute;lise dos H&aacute;bitos Alimentares de Escolares de S&atilde;o Paulo&rdquo;</em>, conducted by UNIFESP, Universidade S&atilde;o Marcos, and ILSI Brasil. Developed analytical solutions and data-processing tools using Microsoft Access and Excel, supporting data organization, validation, and interpretation.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">Data Analysis</span>
+					<span class="tag">Public Health Research</span>
+					<span class="tag">Microsoft Access</span>
+					<span class="tag">Excel</span>
+				</div>
+			</div>
+
+			<!-- Santander -->
+			<div class="tl-item reveal">
+				<p class="tl-company">Grupo Santander Brasil</p>
+				<h3 class="tl-role">Information System Analyst</h3>
+				<p class="tl-meta">January 2002 &ndash; November 2003 <span>&middot;</span> 1 yr 11 mos <span>&middot;</span> S&atilde;o Paulo, Brazil</p>
+				<div class="tl-desc">
+					<p>Responsible for the development of tools and systems to manage and monitor external offices, business partners, and internal banking teams. Deployed Management Information Systems (MIS) to support strategic decision-making and operational efficiency.</p>
+					<p>Oversaw and optimized the collection systems of Grupo Santander Banespa, including CyberFinancial on HP-UX Unix environments, ensuring seamless data flow and operational continuity.</p>
+					<p>Actively contributed to the integration planning between Banco Santander Brasil and Banco do Estado de S&atilde;o Paulo (Banespa), supporting system alignment, process consolidation, and technology migration initiatives.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">HP-UX</span>
+					<span class="tag">MIS</span>
+					<span class="tag">Banking</span>
+					<span class="tag">System Integration</span>
+					<span class="tag">Banespa</span>
+				</div>
+			</div>
+
+			<!-- Quadrata -->
+			<div class="tl-item reveal">
+				<p class="tl-company">Quadrata Comunica&ccedil;&otilde;es Empresariais</p>
+				<h3 class="tl-role">Information System Analyst</h3>
+				<p class="tl-meta">August 2001 &ndash; January 2002 <span>&middot;</span> 6 mos <span>&middot;</span> S&atilde;o Paulo, Brazil</p>
+				<div class="tl-desc">
+					<p>Initially contracted as a third-party consultant for an assignment at Grupo Santander Banespa. Subsequently hired directly by the bank in recognition of high performance and rapid delivery of results.</p>
+				</div>
+				<div class="tags">
+					<span class="tag">Consulting</span>
+					<span class="tag">Banking</span>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+	<div class="wrapper">
+		<p class="sec-label reveal">03 &mdash; Skills</p>
+		<h2 class="sec-title reveal">Tools of the <em>trade</em></h2>
+		<div class="skills-grid" style="margin-top:2.5rem">
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F427;</div>
+				<p class="skill-card-title">Systems &amp; DevOps</p>
+				<ul class="skill-items">
+					<li>Linux / Shell Scripting</li>
+					<li>Docker / Containerization</li>
+					<li>CI/CD Pipelines (Jenkins)</li>
+					<li>Automation Frameworks</li>
+					<li>OpenStack</li>
+					<li>Ansible</li>
+					<li>Virtualization</li>
+				</ul>
+			</div>
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F4BB;</div>
+				<p class="skill-card-title">Programming</p>
+				<ul class="skill-items">
+					<li>Python</li>
+					<li>Bash / Shell</li>
+					<li>C / C++</li>
+					<li>Pro*C / C++</li>
+					<li>Java</li>
+					<li>PL/SQL</li>
+				</ul>
+			</div>
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F916;</div>
+				<p class="skill-card-title">AI &amp; Machine Learning</p>
+				<ul class="skill-items">
+					<li>Machine Learning</li>
+					<li>LangChain &amp; Ollama</li>
+					<li>Mistral AI / LLMs</li>
+					<li>Databricks &amp; Spark ETL</li>
+					<li>Delta Lake</li>
+					<li>Mendix (Low-code)</li>
+				</ul>
+			</div>
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F5C4;&#xFE0F;</div>
+				<p class="skill-card-title">Data &amp; Databases</p>
+				<ul class="skill-items">
+					<li>Medallion Lakehouse Architecture</li>
+					<li>ETL &amp; ELT Design</li>
+					<li>SQL / PL/SQL</li>
+					<li>Data Modeling &amp; Analytics</li>
+					<li>Data Warehousing</li>
+				</ul>
+			</div>
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F3D7;&#xFE0F;</div>
+				<p class="skill-card-title">Architecture &amp; Leadership</p>
+				<ul class="skill-items">
+					<li>Software Architecture</li>
+					<li>Scrum / Agile</li>
+					<li>Team Leadership</li>
+					<li>Cross-functional Teams</li>
+				</ul>
+			</div>
+
+			<div class="skill-card reveal">
+				<div class="skill-card-icon">&#x1F3A8;</div>
+				<p class="skill-card-title">Software Design</p>
+				<ul class="skill-items">
+					<li>Design Patterns (GoF)</li>
+					<li>Framework Creation</li>
+					<li>SOLID Principles</li>
+					<li>Object-Oriented Design</li>
+					<li>Clean Architecture</li>
+				</ul>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+	<div class="wrapper">
+		<p class="sec-label reveal">04 &mdash; Certifications</p>
+		<h2 class="sec-title reveal">Always <em>learning</em></h2>
+		<div class="cert-grid" style="margin-top:2.5rem">
+
+			<div class="cert-card reveal">
+				<div class="cert-icon">&#x1F40D;</div>
+				<p class="cert-name">Automate the Boring Stuff with Python Programming</p>
+			</div>
+
+			<div class="cert-card reveal">
+				<div class="cert-icon">&#x2699;&#xFE0F;</div>
+				<p class="cert-name">Dive Into Ansible &mdash; Beginner to Expert in Ansible (DevOps)</p>
+			</div>
+
+			<div class="cert-card reveal">
+				<div class="cert-icon">&#x1F9E9;</div>
+				<p class="cert-name">Mendix: Low-code Application Development Course</p>
+			</div>
+
+			<div class="cert-card reveal">
+				<div class="cert-icon">&#x1F916;</div>
+				<p class="cert-name">Mistral AI Development: AI with Mistral, LangChain &amp; Ollama</p>
+			</div>
+
+			<div class="cert-card reveal">
+				<div class="cert-icon">&#x1F525;</div>
+				<p class="cert-name">Databricks | Spark ETL &amp; Delta Lake &mdash; Data Engineering Mastery</p>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+	<div class="wrapper">
+		<p class="sec-label reveal">05 &mdash; Education</p>
+		<h2 class="sec-title reveal">Academic <em>foundation</em></h2>
+		<div class="edu-grid" style="margin-top:2.5rem">
+
+			<div class="edu-card reveal">
+				<p class="edu-year">2014<br>&ndash; 2016</p>
+				<div>
+					<h3 class="edu-degree">Stricto Sensu &mdash; Cognitive Computing</h3>
+					<p class="edu-school">Universidade Estadual de Campinas (UNICAMP)</p>
+					<p class="edu-period">&#x1F4CD; Campinas, S&atilde;o Paulo, Brazil &nbsp;&middot;&nbsp; September 2014 &ndash; December 2016</p>
+				</div>
+			</div>
+
+			<div class="edu-card reveal">
+				<p class="edu-year">1998<br>&ndash; 2000</p>
+				<div>
+					<h3 class="edu-degree">Bachelor of Data Processing Technology &mdash; Information Technology</h3>
+					<p class="edu-school">Centro Universit&aacute;rio FIEO</p>
+					<p class="edu-period">&#x1F4CD; S&atilde;o Paulo, Brazil &nbsp;&middot;&nbsp; 1998 &ndash; 2000</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+	<div class="wrapper">
+		<p class="sec-label reveal">06 &mdash; Contact</p>
+		<h2 class="sec-title reveal">Let's <em>connect</em></h2>
+		<p class="reveal" style="color:var(--subtle); max-width:520px; font-weight:300; margin-bottom:.5rem;">
+			Whether you want to discuss a project, a leadership opportunity, or simply exchange ideas &mdash;
+			reach out via LinkedIn. I'm always open to meaningful conversations.
+		</p>
+		<div class="contact-grid">
+
+			<a href="https://www.linkedin.com/in/luiz-fernando-romanini-0a73a851/" target="_blank" rel="noopener" class="contact-card reveal">
+				<div class="contact-icon">
+					<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+				</div>
+				<div>
+					<p class="contact-label">LinkedIn</p>
+					<p class="contact-value">luiz-fernando-romanini-0a73a851</p>
+				</div>
+			</a>
+
+			<a href="https://github.com/lfromanini" target="_blank" rel="noopener" class="contact-card reveal">
+				<div class="contact-icon">
+					<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+				</div>
+				<div>
+					<p class="contact-label">GitHub</p>
+					<p class="contact-value">github.com/lfromanini</p>
+				</div>
+			</a>
+
+			<div class="contact-card reveal" style="cursor:default; grid-column: span 2;">
+				<div class="contact-icon">
+					<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+				</div>
+				<div>
+					<p class="contact-label">Location</p>
+					<p class="contact-value">Eindhoven, North Brabant, Netherlands</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<div class="wrapper">
+	<footer>
+		<p class="footer-copy">&copy; 2026 Luiz Fernando Romanini. All rights reserved.</p>
+		<p class="footer-copy">Eindhoven, North Brabant, Netherlands</p>
+	</footer>
+</div>
+
+<script>
+	/* -- Mobile nav toggle -- */
+	const toggle   = document.getElementById('navToggle');
+	const mobileMenu = document.getElementById('mobileMenu');
+
+	toggle.addEventListener('click', () => {
+		const isOpen = mobileMenu.classList.toggle('open');
+		toggle.classList.toggle('open', isOpen);
+		document.body.style.overflow = isOpen ? 'hidden' : '';
+	});
+
+	function closeMenu() {
+		mobileMenu.classList.remove('open');
+		toggle.classList.remove('open');
+		document.body.style.overflow = '';
+	}
+
+	/* -- Fix contact-grid span on mobile -- */
+	function fixContactSpan() {
+		const fullCard = document.querySelector('.contact-card[style*="span 2"]');
+		if (!fullCard) return;
+		if (window.innerWidth <= 560) {
+			fullCard.style.gridColumn = 'auto';
+		} else {
+			fullCard.style.gridColumn = 'span 2';
+		}
+	}
+	window.addEventListener('resize', fixContactSpan);
+	fixContactSpan();
+
+	/* -- Scroll reveal -- */
+	const io = new IntersectionObserver((entries) => {
+		entries.forEach(e => {
+			if (e.isIntersecting) {
+				const siblings = Array.from(e.target.parentElement.children)
+					.filter(el => el.classList.contains('reveal'));
+				const idx = siblings.indexOf(e.target);
+				e.target.style.transitionDelay = (idx % 5) * 0.07 + 's';
+				e.target.classList.add('visible');
+				io.unobserve(e.target);
+			}
+		});
+	}, { threshold: 0.07 });
+
+	document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
