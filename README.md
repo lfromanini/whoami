@@ -17,8 +17,11 @@
 
 ```
 whoami/
-├── index.html    # The whole site
-└── favicon.svg   # Terminal prompt $_ icon
+├── index.html    # The whole site — single self-contained HTML file
+├── favicon.svg   # Terminal prompt $_ icon
+├── robots.txt    # Tells crawlers they can index everything
+├── sitemap.xml   # Declares the site URL for search engines
+└── README.md     # You are here
 ```
 
 ---
