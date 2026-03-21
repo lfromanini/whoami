@@ -23,7 +23,8 @@ whoami/
 │   ├── robots.txt      # Tells crawlers they can index everything
 │   └── sitemap.xml     # Declares the site URL for search engines
 ├── LICENSE             # Project license
-└── README.md           # You are here
+├── README.md           # You are here
+└── .editorconfig
 ```
 
 ---
