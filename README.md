@@ -18,12 +18,13 @@
 ```
 whoami/
 ├── site/
-│   ├── index.html      # The whole site — single self-contained HTML file
-│   ├── favicon.svg     # Terminal prompt $_ icon
-│   ├── robots.txt      # Tells crawlers they can index everything
-│   └── sitemap.xml     # Declares the site URL for search engines
-├── LICENSE             # Project license
-├── README.md           # You are here
+│   ├── index.html          # The whole site — single self-contained HTML file
+│   ├── favicon.svg         # Terminal prompt $_ icon
+│   ├── robots.txt          # Tells crawlers they can index everything
+│   ├── BingSiteAuth.xml    # Declares the site URL for Bing search engine
+│   └── sitemap.xml         # Declares the site URL for search engines
+├── LICENSE                 # Project license
+├── README.md               # You are here
 └── .editorconfig
 ```
 
